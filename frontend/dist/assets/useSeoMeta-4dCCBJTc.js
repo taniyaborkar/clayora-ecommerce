@@ -1,0 +1,1 @@
+import{n as e,s as t}from"./jsx-runtime-DTJ6URaS.js";var n=t(e(),1);function r(e,t){(0,n.useEffect)(()=>{if(document.title=e?`${e} | Clayora`:`Clayora – Premium Ceramic Artistry`,t){let e=document.querySelector(`meta[name="description"]`);e&&e.setAttribute(`content`,t)}},[e,t])}export{r as t};

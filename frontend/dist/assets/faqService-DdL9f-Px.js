@@ -1,0 +1,1 @@
+import{t as e}from"./axios-DoMQ2Uiu.js";var t={getPublished:()=>e.get(`/faqs`).then(e=>e.data.data),getAll:()=>e.get(`/admin/faqs`).then(e=>e.data.data),getById:t=>e.get(`/admin/faqs/${t}`).then(e=>e.data.data),create:t=>e.post(`/admin/faqs`,t).then(e=>e.data.data),update:(t,n)=>e.put(`/admin/faqs/${t}`,n).then(e=>e.data.data),delete:t=>e.delete(`/admin/faqs/${t}`)};export{t};

@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS DESIGN TOKENS ─────────────────────────────────── */
+
+:root {
+    --color-bg: #FAF8F5;
+    --color-surface: #F4F1EC;
+    --color-border: #E8E1D8;
+    --color-text-primary: #2E2E2E;
+    --color-text-muted: #5F5A55;
+    --color-accent: #C08A6A;
+    --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark {
+    --color-bg: #1E1B18;
+    --color-surface: #2A2622;
+    --color-border: #3A3530;
+    --color-text-primary: #F4F1EC;
+    --color-text-muted: #B8AFA3;
+    --color-accent: #C08A6A;
+}
+
+
+/* ── BASE ──────────────────────────────────────────────── */
+
+@layer base {
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+    }
+    body {
+        @apply bg-cream text-charcoal font-sans;
+        background-color: var(--color-bg);
+        color: var(--color-text-primary);
+        transition: background-color var(--transition-base), color var(--transition-base);
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-serif text-charcoal;
+        color: var(--color-text-primary);
+    }
+    a {
+        @apply transition-colors duration-300;
+    }
+    img {
+        @apply block max-w-full;
+    }
+     ::selection {
+        @apply bg-terracotta/20 text-charcoal;
+    }
+}
+
+
+/* ── COMPONENT LAYER ───────────────────────────────────── */
+
+@layer components {
+    /* Buttons */
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 px-7 py-3 rounded-pill font-sans font-medium text-sm tracking-wide bg-terracotta text-cream hover:bg-terracotta/90 active:scale-[0.97] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 px-7 py-3 rounded-pill font-sans font-medium text-sm tracking-wide border border-clay text-charcoal bg-transparent hover:bg-beige active:scale-[0.97] dark:text-dark-text dark:border-dark-border dark:hover:bg-dark-card transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2 rounded-input font-sans font-medium text-sm text-terracotta hover:bg-terracotta/10 transition-all duration-300;
+    }
+    /* Cards */
+    .card {
+        @apply rounded-card bg-sand dark:bg-dark-card shadow-card hover:shadow-card-hover transition-shadow duration-300;
+    }
+    /* Inputs */
+    .input-clay {
+        @apply w-full px-4 py-3 rounded-input bg-cream dark:bg-dark-card border border-beige dark:border-dark-border text-charcoal dark:text-dark-text placeholder:text-taupe focus:outline-none focus:ring-2 focus:ring-terracotta/40 focus:border-terracotta transition-all duration-300 shadow-input;
+    }
+    .input-error {
+        @apply border-red-400 focus:ring-red-300/40 focus:border-red-400;
+    }
+    /* Labels */
+    .label {
+        @apply block font-sans font-medium text-sm text-charcoal dark:text-dark-text mb-1.5;
+    }
+    /* Auth form wrapper */
+    .auth-card {
+        @apply w-full max-w-md bg-cream dark:bg-dark-card rounded-card shadow-card p-8 sm:p-10;
+    }
+}

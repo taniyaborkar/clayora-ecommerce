@@ -1,0 +1,22 @@
+-- V4: Download tokens for secure digital file delivery
+-- PostgreSQL version for Supabase
+
+CREATE TABLE IF NOT EXISTS download_tokens (
+  id             BIGSERIAL    NOT NULL,
+  token          VARCHAR(64)  NOT NULL,
+  order_item_id  BIGINT       NOT NULL,
+  user_id        BIGINT       NOT NULL,
+  downloads_used INT          NOT NULL DEFAULT 0,
+  max_downloads  INT          DEFAULT NULL,
+  expires_at     TIMESTAMPTZ  NOT NULL,
+  created_at     TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
+  PRIMARY KEY (id),
+  CONSTRAINT uq_dt_token UNIQUE (token),
+  CONSTRAINT fk_dt_order_item FOREIGN KEY (order_item_id)
+    REFERENCES order_items (id) ON DELETE CASCADE,
+  CONSTRAINT fk_dt_user FOREIGN KEY (user_id)
+    REFERENCES users (id) ON DELETE CASCADE
+);
+
+CREATE INDEX idx_dt_order_item ON download_tokens(order_item_id);
+CREATE INDEX idx_dt_user ON download_tokens(user_id);
